@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Course Bean -->
+    <bean id="course1" class="com.college.springdi.Course">
+        <property name="courseName" value="Computer Science"/>
+    </bean>
+
+    <!-- Constructor Injection -->
+    <bean id="studentConstructor" class="com.college.springdi.Student">
+        <constructor-arg value="Ravi"/>
+        <constructor-arg ref="course1"/>
+    </bean>
+
+    <!-- Setter Injection -->
+    <bean id="studentSetter" class="com.college.springdi.Student">
+        <property name="name" value="Anil"/>
+        <property name="course" ref="course1"/>
+    </bean>
+
+</beans>
